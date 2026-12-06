@@ -4237,7 +4237,7 @@ ${(() => {
             .slice(0, 3)
             .map(
               (n) =>
-                `<div class="announcement-mini"><span class="dot"></span><div class="announcement-copy"><strong>${escapeHtml(n.title || "College announcement")}</strong><small class="announcement-summary">${escapeHtml(n.desc || n.description || "Open the notice for details.")}</small></div><span class="announcement-category">${escapeHtml(n.category || "Notice")}</span></div>`,
+                `<div class="announcement-mini"><span class="dot"></span><span class="announcement-date">${escapeHtml(n.date || "Latest")}</span><div class="announcement-copy"><strong>${escapeHtml(n.title || "College announcement")}</strong><small class="announcement-summary">${escapeHtml(n.desc || n.description || "Open the notice for details.")}</small></div><span class="announcement-category">${escapeHtml(n.category || "Notice")}</span></div>`,
             )
             .join("") ||
           '<div class="announcement-mini"><span class="dot"></span><strong>No announcements yet</strong></div>'
@@ -8233,6 +8233,7 @@ async function noticeForm() {
       .announcement-mini { gap: 8px; align-items: flex-start; }
       .announcement-copy { min-width: 0; flex: 1; }
       .announcement-summary { display: block; margin-top: 3px; color: #667a91; font-size: 10px; line-height: 1.4; }
+      .announcement-date { flex: 0 0 auto; min-width: 42px; padding: 5px 6px; border-radius: 7px; background: #eff6ff; color: #1769aa; text-align: center; font-size: 9px; font-weight: 800; white-space: nowrap; }
       .announcement-category { align-self: flex-start; padding: 3px 6px; border-radius: 6px; background: #eaf4fc; color: #1769aa; font-size: 9px; font-weight: 800; white-space: nowrap; }
       .section-head { margin-top: 20px; }
       .qa-inline { margin-bottom: 18px; }
@@ -8303,6 +8304,8 @@ async function noticeForm() {
         .announcement-top { margin-bottom: 5px; }
         .announcement-mini { padding: 7px 0; }
         .announcement-summary { display: none; }
+        .announcement-date { min-width: 36px; padding: 4px; font-size: 8px; }
+        .announcement-category { font-size: 8px; }
         .announcement-actions { margin-top: 7px; }
         .announcement-actions .btn { min-height: 42px; }
         .announcement-actions .btn.outline { display: none; }
