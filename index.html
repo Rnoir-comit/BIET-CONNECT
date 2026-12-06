@@ -3616,10 +3616,9 @@
         </p>
       </div>
       <div class="biet-header-actions">
-        <a href="https://www.bietjhs.ac.in/" target="_blank" rel="noopener"
-          >College Website ↗</a
-        >
-        <button type="button" onclick="authOpen('login')">Student Login</button>
+        <a class="biet-official-link" href="https://www.bietjhs.ac.in/" target="_blank" rel="noopener">College Website ↗</a>
+        <button id="headerLoginBtn" type="button" onclick="authOpen('login')">Student Login</button>
+        <button id="headerAccountBtn" type="button" onclick="authOpen('account')" hidden>My Account</button>
       </div>
     </header>
     <div class="biet-top-strip">
@@ -3637,117 +3636,31 @@
       >
     </div>
     <nav class="biet-main-nav" aria-label="Main website navigation">
-      <button
-        class="biet-home-nav"
-        type="button"
-        onclick="setPage('dashboard')"
-      >
-        ▦ Dashboard
+      <button class="biet-mobile-toggle" type="button" aria-expanded="false" aria-controls="bietNavLinks">
+        <span aria-hidden="true">☰</span><span>Menu</span>
       </button>
-      <details class="biet-nav-group">
-        <summary>About BIET</summary>
-        <div class="biet-dropdown">
-          <button onclick="setPage('departments')">Institute Overview</button
-          ><button onclick="setPage('faculty')">
-            Director &amp; Administration</button
-          ><button onclick="setPage('dashboard')">
-            Campus &amp; Facilities</button
-          ><button onclick="setPage('departments')">Departments</button>
-        </div>
-      </details>
-      <details class="biet-nav-group">
-        <summary>Administration</summary>
-        <div class="biet-dropdown">
-          <button onclick="setPage('faculty')">Faculty Directory</button
-          ><button onclick="setPage('users')">Users &amp; Permissions</button
-          ><button onclick="setPage('settings')">Settings &amp; Data</button
-          ><button onclick="setPage('notices')">Circulars &amp; Notices</button
-          ><button onclick="setPage('complaints')">Grievance / Helpdesk</button>
-        </div>
-      </details>
-      <details class="biet-nav-group">
-        <summary>Academics</summary>
-        <div class="biet-dropdown">
-          <button onclick="setPage('academics')">Academic Programmes</button
-          ><button onclick="setPage('departments')">
-            Departments &amp; Branches</button
-          ><button onclick="setPage('timetable')">
-            Academic Calendar &amp; Timetable</button
-          ><button onclick="setPage('exams')">Examinations &amp; Results</button
-          ><button onclick="setPage('library')">
-            Library &amp; E-Resources
-          </button>
-        </div>
-      </details>
-      <details class="biet-nav-group">
-        <summary>Admissions</summary>
-        <div class="biet-dropdown">
-          <button onclick="setPage('academics')">
-            Courses &amp; Eligibility</button
-          ><button onclick="setPage('fees')">Fees &amp; Scholarships</button
-          ><button onclick="setPage('notices')">Admission Notices</button
-          ><button
-            onclick="
-              window.open(
-                'https://uptac.admissions.nic.in/',
-                '_blank',
-                'noopener',
-              )
-            "
-          >
-            UPTAC Portal ↗
-          </button>
-        </div>
-      </details>
-      <details class="biet-nav-group">
-        <summary>Student Life</summary>
-        <div class="biet-dropdown">
-          <button onclick="setPage('students')">Student Directory</button
-          ><button onclick="setPage('hostel')">Hostels &amp; Mess</button
-          ><button onclick="setPage('notices')">
-            Clubs, Events &amp; Activities</button
-          ><button onclick="setPage('complaints')">Student Support</button>
-        </div>
-      </details>
-      <button
-        type="button"
-        class="biet-alumni-link"
-        onclick="setPage('alumni')"
-        aria-label="Alumni"
-        title="Meet BIET graduates, explore their profiles, achievements and career journeys"
-      >
-        Alumni
-      </button>
-      <details class="biet-nav-group">
-        <summary>Research &amp; Careers</summary>
-        <div class="biet-dropdown">
-          <button onclick="setPage('placement')">
-            Training &amp; Placement</button
-          ><button onclick="setPage('assignments')">
-            Projects &amp; Innovation</button
-          ><button onclick="setPage('departments')">
-            Labs &amp; Research Facilities
-          </button>
-        </div>
-      </details>
-      <details class="biet-nav-group">
-        <summary>Quick Links</summary>
-        <div class="biet-dropdown biet-dropdown-right">
-          <button onclick="setPage('notices')">Latest Notices</button
-          ><button onclick="setPage('timetable')">Class Timetable</button
-          ><button onclick="setPage('attendance')">Attendance</button
-          ><button onclick="setPage('fees')">Scholarship</button
-          ><button onclick="setPage('hostel')">Hostel Information</button
-          ><button onclick="setPage('reports')">Portal Reports</button>
-        </div>
-      </details>
-      <button
-        class="biet-search-nav"
-        type="button"
-        onclick="document.getElementById('globalSearch').focus()"
-      >
-        ⌕ Search
-      </button>
+      <div class="biet-nav-links" id="bietNavLinks">
+        <button class="biet-home-nav" type="button" onclick="setPage('dashboard')">▦ Dashboard</button>
+        <details class="biet-nav-group"><summary>About BIET</summary><div class="biet-dropdown">
+          <button onclick="setPage('college')">Institute Overview</button><button onclick="setPage('faculty')">Director &amp; Administration</button><button onclick="setPage('college')">Campus &amp; Facilities</button><button onclick="setPage('departments')">Departments</button>
+        </div></details>
+        <details class="biet-nav-group"><summary>Academics</summary><div class="biet-dropdown">
+          <button onclick="setPage('academics')">Academic Programmes</button><button onclick="setPage('departments')">Departments &amp; Branches</button><button onclick="setPage('timetable')">Academic Calendar &amp; Timetable</button><button onclick="setPage('exams')">Examinations &amp; Results</button><button onclick="setPage('library')">Library &amp; E-Resources</button>
+        </div></details>
+        <details class="biet-nav-group"><summary>Admissions</summary><div class="biet-dropdown">
+          <button onclick="setPage('academics')">Courses &amp; Eligibility</button><button onclick="setPage('fees')">Fees &amp; Scholarships</button><button onclick="setPage('notices')">Admission Notices</button><button onclick="window.open('https://uptac.admissions.nic.in/','_blank','noopener')">UPTAC Portal ↗</button>
+        </div></details>
+        <details class="biet-nav-group"><summary>Campus Life</summary><div class="biet-dropdown">
+          <button onclick="setPage('students')">Student Directory</button><button onclick="setPage('hostel')">Hostels &amp; Mess</button><button onclick="setPage('notices')">Clubs, Events &amp; Activities</button><button onclick="setPage('alumni')">Alumni Network</button><button onclick="setPage('library')">Library</button>
+        </div></details>
+        <details class="biet-nav-group"><summary>Research &amp; Careers</summary><div class="biet-dropdown">
+          <button onclick="setPage('placement')">Training &amp; Placement</button><button onclick="setPage('assignments')">Projects &amp; Innovation</button><button onclick="setPage('departments')">Labs &amp; Research Facilities</button>
+        </div></details>
+        <details class="biet-nav-group biet-nav-more"><summary>More</summary><div class="biet-dropdown biet-dropdown-right">
+          <button onclick="setPage('faculty')">Faculty Directory</button><button onclick="setPage('users')">Users &amp; Permissions</button><button onclick="setPage('settings')">Settings &amp; Data</button><button onclick="setPage('notices')">Circulars &amp; Notices</button><button onclick="setPage('notices')">Latest Notices</button><button onclick="setPage('timetable')">Class Timetable</button><button onclick="setPage('attendance')">Attendance</button><button onclick="setPage('fees')">Scholarship</button><button onclick="setPage('reports')">Portal Reports</button><button type="button" onclick="document.getElementById('bietAdminFab').click()">⚙ College Admin</button>
+        </div></details>
+        <button class="biet-search-nav" type="button" onclick="document.getElementById('globalSearch').focus()">⌕ Search</button>
+      </div>
     </nav>
     <div class="app">
       <aside class="sidebar" id="sidebar">
@@ -3826,27 +3739,7 @@
               aria-label="Open notifications"
             >
               🔔</button
-            ><button
-              class="btn small"
-              id="headerLoginBtn"
-              type="button"
-              onclick="authOpen('login')"
-            >
-              Login / Sign up</button
-            ><button
-              class="btn outline small"
-              id="headerAccountBtn"
-              type="button"
-              onclick="authOpen('account')"
-              hidden
-            >
-              My account
-            </button>
-            <div
-              class="avatar"
-              title="BIET CONNECT account"
-              aria-hidden="true"
-            ></div>
+            ><div class="avatar" title="BIET CONNECT account" aria-hidden="true"></div>
           </div>
         </header>
         <div class="content" id="content"></div>
@@ -4344,14 +4237,12 @@ ${(() => {
             .slice(0, 3)
             .map(
               (n) =>
-                `<div class="announcement-mini"><span class="dot"></span><strong>${escapeHtml(n.title || "College announcement")}</strong><span>${escapeHtml(n.date || "Latest")}</span></div>`,
+                `<div class="announcement-mini"><span class="dot"></span><div class="announcement-copy"><strong>${escapeHtml(n.title || "College announcement")}</strong><small class="announcement-summary">${escapeHtml(n.desc || n.description || "Open the notice for details.")}</small></div><span class="announcement-category">${escapeHtml(n.category || "Notice")}</span></div>`,
             )
             .join("") ||
           '<div class="announcement-mini"><span class="dot"></span><strong>No announcements yet</strong></div>'
         }<div class="announcement-actions"><button class="btn" onclick="setPage('notices')">📢 View Announcements →</button><button class="btn outline" onclick="setPage('calendar')">📅 Academic Calendar</button></div></aside></div>
-<div class="stats">
 
-</div>
 <div class="section-head"><div><h3>Quick Access</h3><p>Frequently used college services · auto-slide and search</p></div></div>
 <div class="qa-inline" id="qaInline">
   <div class="qa-inline-feature" id="qaInlineFeature">
@@ -4383,26 +4274,33 @@ ${(() => {
 </div>
 <div class="section-head"><div><h3>Explore Our Branches</h3><p>Nine engineering programmes at BIET Jhansi · tap a card to open Departments</p></div></div>
 <div class="branch-showcase">${departments.map((d, i) => `<button type="button" class="branch-tile" onclick="setPage('departments')"><img src="${BRANCH_ART[BRANCH_KEYS[i]]}" alt="${d}" loading="lazy"><span class="bt-code">${BRANCH_SHORT[i]}</span><strong>${d}</strong></button>`).join("")}</div>
-<div class="section-head"><div><h3>Campus at a glance</h3><p>Example layout — replace with verified live data</p></div><button class="btn outline small" onclick="setPage('reports')">View reports</button></div>
+<div class="section-head"><div><h3>Campus at a glance</h3><p>Quick facts about the BIET CONNECT portal</p></div></div>
+<div class="stats biet-campus-stats">
+  <div class="stat"><div class="stat-icon">🏛️</div><div><small>Engineering branches</small><strong>9</strong><em>Programme areas</em></div></div>
+  <div class="stat"><div class="stat-icon">⚡</div><div><small>Quick access tools</small><strong>15</strong><em>Student shortcuts</em></div></div>
+  <div class="stat"><div class="stat-icon">📅</div><div><small>Academic years</small><strong>4</strong><em>Year-wise resources</em></div></div>
+  <div class="stat"><div class="stat-icon">📣</div><div><small>Notice source</small><strong>BIET</strong><em>Official website sync</em></div></div>
+</div>
+<div class="section-head biet-schedule-heading"><div><h3>Today's Schedule &amp; Latest Notices</h3><p>Sample timetable layout · confirm timings and rooms with your department</p></div><button class="btn outline small" onclick="setPage('notices')">All notices</button></div>
 <div class="grid-two">
 <div class="panel"><h3>Today's Class Schedule</h3><div class="panel-sub">Sample schedule · configure real rooms and times in admin panel</div><div class="schedule">
-<div class="class-row"><div class="time">09:00 AM</div><div class="stripe"></div><div><strong>Mathematics-I</strong><small>Lecture Hall 2 · Faculty to be assigned</small></div><span class="tag blue">Lecture</span></div>
-<div class="class-row"><div class="time">10:00 AM</div><div class="stripe"></div><div><strong>Programming for Problem Solving</strong><small>Computer Lab · Sample entry</small></div><span class="tag">Lab</span></div>
-<div class="class-row"><div class="time">11:00 AM</div><div class="stripe"></div><div><strong>Engineering Physics</strong><small>Room to be confirmed</small></div><span class="tag orange">Lecture</span></div>
-<div class="class-row"><div class="time">02:00 PM</div><div class="stripe"></div><div><strong>AI & Prompt Engineering</strong><small>Department timetable</small></div><span class="tag blue">Lecture</span></div>
+<div class="class-row"><div class="time">09:00 AM</div><div class="stripe"></div><div><strong>Mathematics-I</strong><small>Room details pending · Faculty details pending</small></div><span class="tag blue">Lecture</span></div>
+<div class="class-row"><div class="time">10:00 AM</div><div class="stripe"></div><div><strong>Programming for Problem Solving</strong><small>Computer Lab · Faculty details pending</small></div><span class="tag">Lab</span></div>
+<div class="class-row"><div class="time">11:00 AM</div><div class="stripe"></div><div><strong>Engineering Physics</strong><small>Room details pending · Faculty details pending</small></div><span class="tag orange">Lecture</span></div>
+<div class="class-row"><div class="time">02:00 PM</div><div class="stripe"></div><div><strong>Engineering Workshop</strong><small>Lab / room details pending · Faculty details pending</small></div><span class="tag">Lab</span></div>
 </div></div>
 <div class="panel"><h3>Latest Notices</h3><div class="panel-sub">Publish only approved college information</div>${data.notices
           .slice(0, 3)
           .map(
             (n) =>
-              `<div class="notice"><div class="datebox">${escapeHtml(n.date)}<small>${escapeHtml(n.month)}</small></div><div><strong>${escapeHtml(n.title)}</strong><p>${escapeHtml(n.desc)}</p></div></div>`,
+              `<div class="notice"><div class="datebox">${escapeHtml(n.date)}<small>${escapeHtml(n.month)}</small></div><div class="notice-copy"><div class="notice-meta"><strong>${escapeHtml(n.title)}</strong><span class="tag blue">${escapeHtml(n.category || "Notice")}</span></div><p>${escapeHtml(n.desc || n.description || "Open the notice for full details.")}</p></div></div>`,
           )
           .join(
             "",
           )}<button class="btn outline small" style="margin-top:10px" onclick="setPage('notices')">All notices →</button></div>
 </div>
 
-<div class="footer">BIET CONNECT · Prototype UI · No live college database is connected. All sample data must be verified or replaced before production.</div>`;
+<div class="footer">BIET CONNECT · Student portal and campus information interface. Official notices are synced from the BIET website; sample timetable entries and portal metrics are illustrative and should be confirmed with the relevant department.</div>`;
       }
       const studentRegistryMarkup = `<section id="bietStudentRegistry" aria-labelledby="bietStudentRegistryTitle">
  <div class="sr-head"><div><h2 id="bietStudentRegistryTitle">Student Data Collection & Records</h2><p>Branch-wise student records — authorised college staff ke data collection aur CSV upload/download ke liye.</p></div><span class="sr-badge">Student Records</span></div>
@@ -8308,5 +8206,169 @@ async function noticeForm() {
         }
       }
     </style>
+  
+    <style id="biet-responsive-layout-refresh">
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .biet-institution-header { min-height: 88px; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+      .biet-emblem img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+      .biet-header-actions { flex-wrap: nowrap; margin-left: auto; }
+      .biet-header-actions #headerLoginBtn, .biet-header-actions #headerAccountBtn { min-height: 42px; white-space: nowrap; }
+      .biet-header-actions #headerAccountBtn { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+      .biet-top-strip { height: 32px; }
+      .biet-main-nav { min-height: 48px; flex-wrap: nowrap; padding: 0 clamp(12px, 3vw, 44px); }
+      .biet-nav-links { display: flex; align-items: stretch; width: 100%; min-width: 0; }
+      .biet-main-nav > .biet-nav-links > button, .biet-nav-links > .biet-nav-group > summary { height: 48px; padding: 0 clamp(9px, 1.15vw, 15px); font-size: 11px; }
+      .biet-nav-more { margin-left: auto; }
+      .biet-mobile-toggle { display: none; }
+      .biet-search-nav { margin-left: 0; }
+      .biet-dropdown { z-index: 1002; }
+      .topbar { min-height: 48px; height: auto; padding: 6px clamp(14px, 3vw, 44px); }
+      .topbar .search { width: min(320px, 28vw); min-height: 40px; }
+      .content { padding-top: 14px; }
+      .campus-slider { margin-bottom: 12px; min-height: 0; }
+      .campus-slide { height: clamp(220px, 27vw, 330px); }
+      .welcome { min-height: 0; padding: 24px; gap: 18px; grid-template-columns: minmax(0, 1.05fr) minmax(270px, .85fr); }
+      .welcome-points { margin-top: 12px; }
+      .announcement-glass { padding: 14px 16px; }
+      .announcement-mini { gap: 8px; align-items: flex-start; }
+      .announcement-copy { min-width: 0; flex: 1; }
+      .announcement-summary { display: block; margin-top: 3px; color: #667a91; font-size: 10px; line-height: 1.4; }
+      .announcement-category { align-self: flex-start; padding: 3px 6px; border-radius: 6px; background: #eaf4fc; color: #1769aa; font-size: 9px; font-weight: 800; white-space: nowrap; }
+      .section-head { margin-top: 20px; }
+      .qa-inline { margin-bottom: 18px; }
+      .qa-inline-search { display: none !important; }
+      .qa-inline-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .qa-inline-grid .qa-card { min-width: 0; min-height: 116px; padding: 14px 12px; border-radius: 13px; }
+      .qa-inline-grid .qa-card strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .branch-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .branch-tile { aspect-ratio: 400 / 220; min-height: 145px; }
+      .branch-tile:focus-visible, .qa-card:focus-visible { outline: 3px solid #25a7c7; outline-offset: 3px; }
+      .biet-campus-stats { margin: 0 0 18px; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+      .biet-campus-stats .stat { min-width: 0; padding: 13px; }
+      .biet-campus-stats .stat strong { font-size: 20px; }
+      .biet-schedule-heading { margin-top: 20px; }
+      .grid-two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; }
+      .class-row { grid-template-columns: 76px 4px minmax(0,1fr) auto; gap: 10px; }
+      .notice-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+      .notice-copy { min-width: 0; flex: 1; }
+      .notice-meta strong { min-width: 0; }
+      #biet-official-contact .bic-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      #biet-official-contact .bic-card { height: 100%; }
+      #bietAdminFab { display: none !important; }
+      #bietAiLauncher { top: auto !important; right: 18px !important; bottom: 18px !important; left: auto !important; border-radius: 999px !important; min-height: 52px !important; padding: 10px 16px !important; }
+      #bietAiPanel { right: 18px !important; bottom: 82px !important; }
+      @media (max-width: 1050px) {
+        .biet-institution-header { padding-left: 16px; padding-right: 16px; }
+        .biet-main-nav { padding-left: 8px; padding-right: 8px; }
+        .biet-main-nav > .biet-nav-links > button, .biet-nav-links > .biet-nav-group > summary { padding-left: 8px; padding-right: 8px; font-size: 10px; }
+        .biet-institution-name h1 { font-size: clamp(17px, 2.1vw, 24px); }
+      }
+      @media (max-width: 760px) {
+        .biet-institution-header { min-height: 68px; padding: 9px 12px; gap: 9px; }
+        .biet-emblem { width: 46px; height: 46px; flex: 0 0 46px; }
+        .biet-institution-name { flex: 1 1 auto; }
+        .biet-institution-kicker, .biet-institution-name p { display: none; }
+        .biet-institution-name h1 { margin: 0; font: 700 clamp(12px, 3.3vw, 16px)/1.18 Georgia, "Times New Roman", serif; }
+        .biet-header-actions { display: flex !important; gap: 0; margin-left: auto; }
+        .biet-header-actions .biet-official-link { display: none; }
+        .biet-header-actions #headerLoginBtn, .biet-header-actions #headerAccountBtn { min-height: 40px; padding: 8px 10px; font-size: 11px; }
+        .biet-top-strip { display: none; }
+        .biet-main-nav { display: block; position: sticky; top: 0; min-height: 0; padding: 0; }
+        .biet-mobile-toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 0 16px; border: 0; background: #123b66; color: #fff; text-align: left; font-size: 13px; font-weight: 800; }
+        .biet-mobile-toggle span:first-child { font-size: 20px; }
+        .biet-nav-links { display: none; flex-direction: column; align-items: stretch; width: 100%; padding: 6px 10px 12px; background: #123b66; box-shadow: 0 12px 24px #102a4330; }
+        .biet-main-nav.is-open .biet-nav-links { display: flex; }
+        .biet-main-nav > .biet-nav-links > button, .biet-nav-links > .biet-nav-group > summary { width: 100%; height: auto; min-height: 44px; justify-content: flex-start; padding: 10px 12px; font-size: 13px; }
+        .biet-nav-links > .biet-nav-group { width: 100%; }
+        .biet-nav-links > .biet-nav-group > summary { justify-content: space-between; }
+        .biet-nav-links .biet-dropdown, .biet-nav-links .biet-dropdown-right { position: static; width: 100%; max-height: 45vh; min-width: 0; overflow: auto; margin: 0 0 6px; border-radius: 8px; border-top: 2px solid #d6a64e; box-shadow: none; }
+        .biet-nav-links .biet-dropdown button { min-height: 42px; font-size: 12px; }
+        .biet-nav-more, .biet-search-nav { margin-left: 0; }
+        .topbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 9px 12px; }
+        .topbar > div:first-child { width: 100%; }
+        .topbar .crumb { font-size: 9px; }
+        .topbar h1 { font-size: 13px; }
+        .top-actions { display: flex; width: 100%; gap: 8px; }
+        .top-actions .search { display: block !important; flex: 1; width: 100%; min-width: 0; min-height: 46px; padding: 11px 13px; font-size: 14px; }
+        #notifBtn, .top-actions .avatar { display: none !important; }
+        .content { padding: 10px 12px 30px; }
+        .campus-slider { border-radius: 13px; margin-bottom: 10px; }
+        .campus-slide { height: 176px; }
+        .welcome { grid-template-columns: 1fr; gap: 10px; padding: 17px 15px; border-radius: 16px; }
+        .welcome-kicker { margin-bottom: 8px; padding: 5px 8px; font-size: 9px; }
+        .welcome h2 { font-size: 23px; margin-bottom: 6px; }
+        .welcome p { font-size: 12px; line-height: 1.5; }
+        .welcome-points { display: none; }
+        .announcement-glass { padding: 11px 12px; border-radius: 13px; }
+        .announcement-top { margin-bottom: 5px; }
+        .announcement-mini { padding: 7px 0; }
+        .announcement-summary { display: none; }
+        .announcement-actions { margin-top: 7px; }
+        .announcement-actions .btn { min-height: 42px; }
+        .announcement-actions .btn.outline { display: none; }
+        .qa-inline-feature { display: none !important; }
+        .qa-inline-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+        .qa-inline-grid .qa-card { min-height: 76px; padding: 10px; text-align: left; display: flex; align-items: center; gap: 10px; }
+        .qa-inline-grid .qa-card .qa-card-head { flex: 0 0 32px; margin: 0; }
+        .qa-inline-grid .qa-card .qa-icon { font-size: 21px; }
+        .qa-inline-grid .qa-card .qa-arrow { display: none; }
+        .qa-inline-grid .qa-card strong { font-size: 11px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .qa-inline-grid .qa-card small { display: none; }
+        .qa-inline-links { gap: 7px; }
+        .qa-inline-links .qa-chip { min-height: 40px; }
+        .branch-showcase { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+        .branch-tile { min-height: 112px; aspect-ratio: 1.35 / 1; }
+        .branch-showcase .branch-tile:nth-child(9) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
+        .branch-tile strong { left: 9px; right: 9px; bottom: 9px; font-size: 11px; }
+        .bt-code { top: 7px; right: 7px; padding: 4px 6px; font-size: 9px; }
+        .biet-campus-stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+        .biet-campus-stats .stat { padding: 10px; gap: 8px; }
+        .biet-campus-stats .stat-icon { width: 34px; height: 34px; font-size: 17px; }
+        .biet-campus-stats .stat strong { font-size: 18px; }
+        .grid-two { grid-template-columns: minmax(0,1fr); gap: 10px; }
+        .panel { padding: 14px; }
+        .class-row { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "time kind" "details details"; gap: 6px 8px; padding: 11px 0; }
+        .class-row .time { grid-area: time; font-size: 11px; }
+        .class-row .stripe { display: none; }
+        .class-row > div:nth-child(3) { grid-area: details; min-width: 0; }
+        .class-row > div:nth-child(3) strong { font-size: 12px; }
+        .class-row > div:nth-child(3) small { line-height: 1.4; overflow-wrap: anywhere; }
+        .class-row > .tag { grid-area: kind; justify-self: end; }
+        #biet-official-contact .bic-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+        #biet-official-contact { margin-top: 22px; }
+        #biet-official-contact .bic-card { padding: 14px; }
+        #bietAiLauncher { right: 16px !important; bottom: 16px !important; min-height: 48px !important; padding: 9px 13px !important; }
+        #bietAiPanel { right: 8px !important; bottom: 72px !important; width: calc(100vw - 16px) !important; max-height: calc(100dvh - 90px) !important; }
+      }
+      @media (prefers-reduced-motion: reduce) { .branch-tile, .branch-tile img, .quick, .qa-card { transition: none !important; } }
+    </style>
+    <script id="biet-mobile-navigation-script">
+      (() => {
+        const nav = document.querySelector(".biet-main-nav");
+        const toggle = nav?.querySelector(".biet-mobile-toggle");
+        if (!nav || !toggle) return;
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.querySelector("span:first-child").textContent = open ? "×" : "☰";
+        });
+        nav.addEventListener("click", (event) => {
+          const link = event.target.closest(".biet-nav-links button");
+          if (link && !link.closest(".biet-dropdown")) {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.querySelector("span:first-child").textContent = "☰";
+          }
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.querySelector("span:first-child").textContent = "☰";
+          }
+        });
+      })();
+    </script>
+
   </body>
 </html>
