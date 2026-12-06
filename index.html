@@ -7168,7 +7168,7 @@ async function noticeForm() {
           ["support", "Contacts & Helpdesk"],
           ["other", "Other Website Content"],
         ];
-       const ADMIN_API_BASE = "http://localhost:5000/api";
+       const ADMIN_API_BASE = "https://biet-connect-backend.onrender.com/api";
         const ADMIN_SESSION_KEY = "biet_connect_admin_session_v1";
         let active = "notices",
           items = [],
@@ -7321,7 +7321,7 @@ async function noticeForm() {
           } catch (err) {
             console.error("Admin login error:", err);
             msgEl.textContent =
-              "Cannot reach backend server at http://localhost:5000.";
+              "Cannot reach the BIET CONNECT backend server. Please try again later.";
           } finally {
             btn.disabled = false;
           }
@@ -8160,7 +8160,7 @@ async function noticeForm() {
           messages = $("bietAiMessages");
         let history = [],
           busy = false;
-        const API = "http://localhost:5000/api/chat";
+        const API = "https://biet-connect-backend.onrender.com/api/chat";
         function toggle(open) {
           panel.classList.toggle("open", open);
           panel.setAttribute("aria-hidden", String(!open));
