@@ -11,6 +11,7 @@ const studentRoutes = require("./routes/students");
 const noticeRoutes = require("./routes/notices");
 const adminRoutes = require("./routes/admins");
 const complaintRoutes = require("./routes/complaints");
+const chatRoutes = require("./routes/chat");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -24,6 +25,7 @@ app.use("/api/students", studentRoutes);
 app.use("/api/notices", noticeRoutes);
 app.use("/api/admins", adminRoutes);
 app.use("/api/complaints", complaintRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Test route
 app.get("/", (req, res) => {
