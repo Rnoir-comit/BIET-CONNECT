@@ -34,25 +34,6 @@ app.get("/", (req, res) => {
     });
 });
 
-// Chat API
-app.post("/api/chat", (req, res) => {
-    const { message, history } = req.body;
-
-    if (!message || !message.trim()) {
-        return res.status(400).json({
-            answer: "Please enter a message.",
-            sources: []
-        });
-    }
-
-    const answer = `Your message received: ${message}. BIET CONNECT backend is working!`;
-
-    res.json({
-        answer: answer,
-        sources: []
-    });
-});
-
 // Start server and automatic notice syncing
 connectDB().then(() => {
     app.listen(PORT, () => {
