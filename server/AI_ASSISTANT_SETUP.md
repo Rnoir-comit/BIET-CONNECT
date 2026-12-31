@@ -57,3 +57,10 @@ After deployment, verify:
 - Invalid and oversized prompts receive a clear 4xx response.
 
 The current in-memory request limiter is per server process. For a multi-instance production deployment, replace it with a shared rate limiter such as Redis.
+
+
+## BIET knowledge base
+
+The assistant also loads a small curated knowledge base from `server/data/bietKnowledge.js`. It contains introductory information transcribed from official BIET pages, with a source URL attached to every topic. The chat route retrieves the most relevant topics for each question and supplies them to Groq alongside recent database notices.
+
+This is a curated starter set, not a full-site crawler. Review the linked official pages periodically and update the knowledge records when BIET publishes changes. Do not use this snapshot as the authority for current fees, admission-year seat matrices, cutoffs, office holders, or live schedules; verify those against the latest official notice or office.
