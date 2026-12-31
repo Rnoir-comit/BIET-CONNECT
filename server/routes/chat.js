@@ -64,8 +64,8 @@ function cleanHistory(history) {
 
 function retrieveKnowledge(message) {
     const terms = String(message || "").toLowerCase()
-        .replace(/[^a-z0-9\\s-]/g, " ")
-        .split(/\\s+/)
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .split(/\s+/)
         .filter(term => term.length > 2);
     const uniqueTerms = [...new Set(terms)];
     return bietKnowledge.map(item => {
