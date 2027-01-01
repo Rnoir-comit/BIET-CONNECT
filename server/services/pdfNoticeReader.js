@@ -47,7 +47,7 @@ async function readPdfNotice(notice) {
     if (cached && Date.now() - cached.savedAt < CACHE_TTL_MS) return cached.value;
 
     if (!isOfficialUrl(url)) {
-        return { title: notice.title, url, read: false, error: "The document is not hosted on the official BIET domain." };
+        return { title: notice.title, url, publishedAt: notice.publishDate || null, read: false, error: "The document is not hosted on the official BIET domain." };
     }
 
     try {
@@ -77,6 +77,7 @@ async function readPdfNotice(notice) {
             ? {
                 title: notice.title,
                 url,
+                publishedAt: notice.publishDate || null,
                 read: false,
                 pages: parsed.numpages || null,
                 error: "The PDF contains no usable selectable text. It may be scanned and needs OCR."
@@ -84,6 +85,7 @@ async function readPdfNotice(notice) {
             : {
                 title: notice.title,
                 url,
+                publishedAt: notice.publishDate || null,
                 read: true,
                 pages: parsed.numpages || null,
                 text: text.slice(0, MAX_TEXT_CHARS)
@@ -95,6 +97,7 @@ async function readPdfNotice(notice) {
         const value = {
             title: notice.title,
             url,
+            publishedAt: notice.publishDate || null,
             read: false,
             error: String(error.message || "PDF could not be read.").slice(0, 240)
         };
