@@ -56,7 +56,7 @@ async function readPdfNotice(notice) {
             timeout: 18000,
             maxContentLength: MAX_PDF_BYTES,
             maxBodyLength: MAX_PDF_BYTES,
-            maxRedirects: 2,
+            maxRedirects: 0,
             headers: { "User-Agent": "BIET-CONNECT-Official-Notice-Reader/1.0" }
         });
 
