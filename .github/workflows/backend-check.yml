@@ -9,6 +9,8 @@ on:
 jobs:
   backend-check:
     runs-on: ubuntu-latest
+    env:
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,10 +32,9 @@ jobs:
           node --check server.js
           find server -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 node --check
       - name: Smoke test the deployed Vercel preview
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant' && secrets.VERCEL_AUTOMATION_BYPASS_SECRET != ''
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant' && env.VERCEL_AUTOMATION_BYPASS_SECRET != ''
         env:
           BIET_PREVIEW_URL: https://biet-connect-server-git-feat-biet-ai-assistant-rishi-6d97.vercel.app
-          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           node <<'NODE'
           const base = process.env.BIET_PREVIEW_URL;
@@ -96,6 +97,6 @@ jobs:
           console.log("Vercel preview health and live AI chat smoke tests passed.");
           NODE
       - name: Explain why preview smoke test was skipped
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant' && secrets.VERCEL_AUTOMATION_BYPASS_SECRET == ''
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant' && env.VERCEL_AUTOMATION_BYPASS_SECRET == ''
         run: |
           echo "::warning::Vercel preview smoke test was skipped because the protected preview requires the VERCEL_AUTOMATION_BYPASS_SECRET GitHub Actions secret. Dependency installation and syntax checks still ran; this is not an end-to-end pass."
