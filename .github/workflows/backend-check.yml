@@ -30,18 +30,24 @@ jobs:
           node --check server.js
           find server -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 node --check
       - name: Smoke test the deployed Vercel preview
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant'
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant' && secrets.VERCEL_AUTOMATION_BYPASS_SECRET != ''
         env:
           BIET_PREVIEW_URL: https://biet-connect-server-git-feat-biet-ai-assistant-rishi-6d97.vercel.app
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           node <<'NODE'
           const base = process.env.BIET_PREVIEW_URL;
+          const headers = {
+            "x-vercel-protection-bypass": process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
+            "x-vercel-set-bypass-cookie": "true"
+          };
 
           async function getHealth() {
             for (let attempt = 1; attempt <= 6; attempt++) {
               let response;
               try {
                 response = await fetch(`${base}/api/chat/health`, {
+                  headers,
                   signal: AbortSignal.timeout(12000)
                 });
               } catch (error) {
@@ -54,7 +60,7 @@ jobs:
               const body = await response.text();
               let data;
               try { data = JSON.parse(body); } catch {
-                throw new Error(`Expected JSON health response; received HTTP ${response.status}`);
+                throw new Error(`Expected JSON health response; received HTTP ${response.status}. Check Vercel protection bypass configuration.`);
               }
 
               if (response.status === 502 || response.status === 503) {
@@ -75,7 +81,7 @@ jobs:
           await getHealth();
           const response = await fetch(`${base}/api/chat`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { ...headers, "Content-Type": "application/json" },
             body: JSON.stringify({ message: "Reply with the single word READY." }),
             signal: AbortSignal.timeout(45000)
           });
@@ -89,3 +95,7 @@ jobs:
           }
           console.log("Vercel preview health and live AI chat smoke tests passed.");
           NODE
+      - name: Explain why preview smoke test was skipped
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feat/biet-ai-assistant' && secrets.VERCEL_AUTOMATION_BYPASS_SECRET == ''
+        run: |
+          echo "::warning::Vercel preview smoke test was skipped because the protected preview requires the VERCEL_AUTOMATION_BYPASS_SECRET GitHub Actions secret. Dependency installation and syntax checks still ran; this is not an end-to-end pass."
