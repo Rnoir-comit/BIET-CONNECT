@@ -85,7 +85,7 @@ function retrieveKnowledge(message) {
 }
 
 function looksLikeOfficialDocumentQuestion(message) {
-    return /\\b(exam|examination|practical|theory|timetable|time table|schedule|date sheet|academic calendar|notice|circular|pdf|deadline)\\b|परीक्षा|प्रैक्टिकल|समय सारणी/i.test(message);
+    return /\b(exam|examination|practical|theory|timetable|time table|schedule|date sheet|academic calendar|notice|circular|pdf|deadline)\b|परीक्षा|प्रैक्टिकल|समय सारणी/i.test(message);
 }
 
 function looksTimeSensitive(message) {
