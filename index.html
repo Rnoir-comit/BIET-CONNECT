@@ -8497,5 +8497,71 @@ else if(/^https?:\/\//.test(t)){e=document.createElement('a');e.href=e.textConte
 else e=document.createTextNode(t);f.append(e)});n.replaceWith(f)});m.dataset.f=m.textContent;};
 const all=()=>box.querySelectorAll('.biet-ai-msg').forEach(fmt);new MutationObserver(all).observe(box,{childList:true,subtree:true,characterData:true});all()})();
 </script>
+
+<script id="biet-navigation-recovery">
+(() => {
+  const nav = document.querySelector(".biet-main-nav");
+  const bottomBar = document.querySelector(".mt");
+  const closeMenu = () => {
+    document.body.classList.remove("mt-menu");
+    nav?.classList.remove("is-open");
+    const toggle = nav?.querySelector(".biet-mobile-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+      const icon = toggle.querySelector("span:first-child");
+      if (icon) icon.textContent = "☰";
+    }
+  };
+  const goToPage = (page) => {
+    const target = document.querySelector('#mainNav button[data-page="' + page + '"]');
+    if (target) target.click();
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Route redesigned top-navigation buttons through the original working app navigation.
+  nav?.addEventListener("click", (event) => {
+    const button = event.target.closest(".biet-nav-links button, .biet-home-nav");
+    if (!button) return;
+    const match = (button.getAttribute("onclick") || "").match(/setPage\(['"]([^'"]+)['"]\)/);
+    if (!match) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    goToPage(match[1]);
+  }, true);
+
+  // Make the mobile bottom Menu control open the actual navigation drawer.
+  document.addEventListener("click", (event) => {
+    const control = event.target.closest(".mt [data-go]");
+    if (!control) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const page = control.dataset.go;
+    if (page === "menu") {
+      const opening = !document.body.classList.contains("mt-menu");
+      if (opening) {
+        document.body.classList.add("mt-menu");
+        nav?.classList.add("is-open");
+        const toggle = nav?.querySelector(".biet-mobile-toggle");
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", "true");
+          const icon = toggle.querySelector("span:first-child");
+          if (icon) icon.textContent = "×";
+        }
+      } else closeMenu();
+      return;
+    }
+    goToPage(page);
+  }, true);
+
+  document.addEventListener("click", (event) => {
+    if (document.body.classList.contains("mt-menu") &&
+        !event.target.closest(".biet-main-nav, .mt")) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+})();
+</script>
 </body>
 </html>
