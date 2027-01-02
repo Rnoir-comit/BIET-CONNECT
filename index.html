@@ -4009,7 +4009,7 @@
         );
       }
 
-const API_BASE = "https://biet-connect-backend.onrender.com/api";
+const API_BASE = "/api";
 
 async function loadOfficialNotices() {
     try {
@@ -7066,7 +7066,7 @@ async function noticeForm() {
           ["support", "Contacts & Helpdesk"],
           ["other", "Other Website Content"],
         ];
-       const ADMIN_API_BASE = "https://biet-connect-backend.onrender.com/api";
+       const ADMIN_API_BASE = "/api";
         const ADMIN_SESSION_KEY = "biet_connect_admin_session_v1";
         let active = "notices",
           items = [],
@@ -7364,7 +7364,7 @@ async function noticeForm() {
 (() => {
     const $ = id => document.getElementById(id);
 
-  const API_BASE = "https://biet-connect-backend.onrender.com/api";
+  const API_BASE = "/api";
     const SESSION_KEY = "biet_connect_auth_session_v1";
 
     let mode = "login";
@@ -8058,7 +8058,7 @@ async function noticeForm() {
           messages = $("bietAiMessages");
         let history = [],
           busy = false;
-        const API = "https://biet-connect-backend.onrender.com/api/chat";
+        const API = "/api/chat";
         function toggle(open) {
           panel.classList.toggle("open", open);
           panel.setAttribute("aria-hidden", String(!open));
@@ -8373,5 +8373,127 @@ async function noticeForm() {
       })();
     </script>
 
-  </body>
+  <style id="biet-redesign">
+:root{--m:#641f2b;--md:#43131c;--g:#b78a43;--paper:#f7f6f4;--card:#fff;--line:#e6e1dc;--serif:Georgia,"Times New Roman",serif}
+body{background:var(--paper)}
+#content{max-width:1240px;margin-inline:auto}
+#content h2,#content h3,.topbar h1{color:var(--md)}
+.biet-main-nav{position:sticky;top:0;z-index:40}
+.biet-main-nav .biet-home-nav,.biet-main-nav .biet-search-nav{background:transparent;color:#fff;border:0;border-radius:0}
+.biet-main-nav .biet-home-nav{border-bottom:3px solid var(--g)}
+.biet-main-nav button:hover,.biet-main-nav summary:hover{background:var(--md)}
+.biet-dropdown button:hover{color:#fff}
+.topbar{position:static}
+#content .panel,#content .stat,#content .card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+#content .stat{border-top:3px solid var(--g)}
+#content .btn,.biet-header-actions button,.biet-official-link{border-radius:6px;min-height:44px}
+#content .btn:not(.outline){background:var(--m);border-color:var(--m);color:#fff}
+#content .btn.outline{background:#fff;border:1px solid var(--m);color:var(--m)}
+#content .welcome{background:var(--md);border-radius:12px;border-bottom:4px solid var(--g);box-shadow:none}
+#content .welcome::before,#content .welcome::after,#content .welcome-kicker{display:none}
+#content .welcome h2{color:#fff}
+#content .announcement-glass{background:#fff;backdrop-filter:none;border-radius:8px}
+#content .campus-slider{border-radius:12px}
+#content .slide-caption{left:0;right:0;bottom:0;padding:44px 20px 30px;background:linear-gradient(transparent,rgba(40,10,16,.9))}
+#content .slide-caption h2{color:#fff}
+#content .qa-card,#content .branch-tile{border-radius:10px;box-shadow:none;border:1px solid var(--line)}
+#content .qa-card:hover,#content .branch-tile:hover{border-color:var(--g)}
+#content table{font-size:14px}
+#content input,#content select,#content textarea{min-height:44px;border-radius:6px}
+@media(min-width:951px){.biet-main-nav .biet-mobile-toggle{min-height:44px}}
+@media(max-width:760px){
+ .biet-institution-header{display:grid;grid-template-columns:48px 1fr;gap:8px 12px;min-height:0;padding:12px 16px;align-items:center;text-align:left}
+ .biet-institution-header .biet-emblem{width:48px;height:48px;flex-basis:48px}
+ .biet-institution-header h1{font-size:15px;line-height:1.3;margin:0}
+ .biet-institution-kicker,.biet-institution-name p,.biet-official-link{display:none}
+ .biet-header-actions{grid-column:1/-1;width:100%;margin:0}
+ .biet-header-actions button{width:100%}
+ .topbar{padding:10px 16px}
+ #content{padding:14px 14px 96px}
+ #content .welcome{padding:20px 16px}
+ #content .welcome h2{font-size:26px}
+ #content input,#content select,#content textarea,#globalSearch{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html body #bietAiLauncher{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;right:16px!important;border-radius:999px!important;background:#641f2b!important;border:2px solid #b78a43!important}
+@media(max-width:760px){html body #bietAiLauncher{padding:10px 14px!important;font-size:13px}}
+</style>
+<style id="biet-phone">
+.mt,.mq,.ml{display:none}
+@media(max-width:760px){
+.biet-institution-header{display:flex!important;flex-wrap:nowrap;gap:10px!important;padding:10px 14px!important;background:#641f2b!important}
+.biet-institution-header .biet-emblem{width:42px!important;height:42px!important;flex:0 0 42px!important}
+.biet-institution-header h1{font-size:0!important}.biet-institution-header h1::after{content:'BIET CONNECT';font-size:18px;color:#fff;display:block}
+.biet-institution-name{flex:1}.biet-institution-name::after{content:'BIET Jhansi';font-size:12px;color:#f1d9a6}
+.biet-header-actions{width:auto!important}.biet-header-actions button:not([hidden]){font-size:0;width:auto!important;padding:0 16px!important;min-width:0!important;display:flex!important;justify-content:center;align-items:center;gap:0!important;background:#fff!important}#headerLoginBtn::before,#headerAccountBtn::before{content:none!important}
+#headerLoginBtn::after{content:'Login';font-size:13px;color:#641f2b}#headerAccountBtn::after{content:'Account';font-size:13px;color:#641f2b}
+.biet-top-strip,.topbar .crumb,.topbar h1,#menuBtn,#notifBtn,.topbar .avatar,.announcement-actions,.welcome-points{display:none!important}
+.topbar{padding:10px 14px!important;display:block!important}.top-actions,#globalSearch{width:100%!important}
+#content{padding:12px 14px 90px!important}
+#content .campus-slider{height:172px!important;min-height:0!important}.campus-slide,.campus-slide img{height:172px!important;min-height:0!important}
+.slide-arrow,.slide-caption p{display:none!important}#content .slide-caption h2{font-size:18px!important}
+.mq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mq button{background:#fff;border:1px solid #e6e1dc;border-radius:14px;padding:11px 2px;text-align:center;font-size:11px;font-weight:700;color:#43131c}
+.mq b{display:block;font-size:22px;margin-bottom:4px}
+#content .welcome{background:none!important;border:0!important;padding:0!important;display:block!important;min-height:0!important}.welcome-copy{display:none!important}
+#content .announcement-glass{border:1px solid #e6e1dc!important;width:100%!important;margin:0!important}
+.mt{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e6e1dc;z-index:900;font:700 11px Inter,Arial;color:#68717e;text-align:center}
+.mt button{padding:9px 0}.mt b{display:block;font-size:19px}.mt button:first-child{color:#641f2b;box-shadow:inset 0 3px #b78a43}
+html body button#bietAiLauncher{bottom:78px!important}
+
+.biet-main-nav{display:none!important}
+body.mt-menu .biet-main-nav{display:block!important;position:fixed!important;left:0;right:0;top:auto!important;bottom:60px;max-height:70vh;overflow-y:auto;z-index:901!important}
+.mt button{background:none;border:0;border-radius:0;font:inherit;color:inherit}.mt button.on{color:#641f2b;box-shadow:inset 0 3px #b78a43}
+.mq button{font-family:inherit}.ml{display:flex;justify-content:space-around;padding:14px}.ml a{color:#fff;font-size:13px}
+#toast{bottom:130px!important}
+}
+</style>
+<script id="biet-phone-nav">
+(()=>{const c=document.getElementById('content'),nav=document.querySelector('.biet-main-nav');
+const tiles=[['🎓','Academics','academics'],['✅','Attendance','attendance'],['🗓️','Timetable','timetable'],['📝','Results','exams'],['📚','Library','library'],['🏠','Hostel','hostel'],['💼','Placement','placement'],['💳','Fees','fees']];
+const btn=(i,l,p)=>`<button type="button" data-go="${p}"><b aria-hidden="true">${i}</b>${l}</button>`;
+const bar=document.createElement('div');bar.className='mt';
+bar.innerHTML=btn('⌂','Home','dashboard')+btn('⚑','Notices','notices')+btn('◷','Timetable','timetable')+btn('☰','Menu','menu');document.body.append(bar);
+const ml=document.createElement('div');ml.className='ml';
+document.querySelectorAll('.biet-strip-links a').forEach(a=>ml.append(a.cloneNode(true)));nav.append(ml);
+const add=()=>{const s=c.querySelector('.campus-slider');if(s&&!c.querySelector('.mq'))s.insertAdjacentHTML('afterend','<div class="mq">'+tiles.map(t=>btn(...t)).join('')+'</div>')};
+new MutationObserver(add).observe(c,{childList:true});add();
+const close=()=>document.body.classList.remove('mt-menu');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');
+if(!b){if(e.target.closest('.biet-dropdown button,.biet-home-nav,.biet-search-nav'))close();return}
+const p=b.dataset.go;
+if(p==='menu'){if(document.body.classList.toggle('mt-menu')){const t=nav.querySelector('.biet-mobile-toggle');if(t.getAttribute('aria-expanded')!=='true')t.click()}return}
+close();setPage(p);scrollTo(0,0);bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+bar.firstChild.classList.add('on')})();
+</script>
+<style id="biet-fixes">
+body:has(#bietAiPanel[aria-hidden="false"]) button#bietAiLauncher,body.mt-menu button#bietAiLauncher{display:none!important}
+#content .page-banner h2{color:#fff!important}
+@media(max-width:760px){html body #headerLoginBtn:not([hidden]),html body #headerAccountBtn:not([hidden]){min-width:0!important;text-indent:0!important;text-align:center!important;display:flex!important;justify-content:center!important;align-items:center;padding:0 18px!important;width:auto!important;gap:0!important}
+body.mt-menu .biet-main-nav .biet-nav-links,body.mt-menu .biet-main-nav .biet-dropdown{background:#43131c!important}
+body.mt-menu .biet-dropdown button{color:#fff!important}}
+</style>
+<style id="biet-ai-polish">
+html body #bietAiPanel #bietAiHead{background:#641f2b!important;border-bottom:3px solid #b78a43;padding:12px 14px!important}
+html body #bietAiWelcome{display:none!important}
+html body #bietAiSuggestions{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;flex:0 0 auto;gap:8px;padding:10px 12px!important}
+html body #bietAiSuggestions button{flex:0 0 auto;font-size:13px;color:#641f2b}
+html body #bietAiMessages{flex:1 1 auto!important;min-height:0;padding:12px!important}
+html body #bietAiMessages .biet-ai-msg{font-size:14px!important;line-height:1.55!important;white-space:pre-line!important;max-width:86%;overflow-wrap:anywhere}
+html body #bietAiMessages .biet-ai-msg.user,html body #bietAiSend{background:#641f2b!important}
+html body #bietAiMessages .biet-ai-msg a{color:#641f2b;text-decoration:underline}
+@media(max-width:760px){html body section#bietAiPanel#bietAiPanel{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:100%!important;max-height:none!important;border-radius:0!important;z-index:2147483647!important}}
+</style>
+<script id="biet-ai-format">
+(()=>{const box=document.getElementById('bietAiMessages');
+const fmt=m=>{if(m.classList.contains("user")||m.dataset.f===m.textContent)return;
+const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(n=>{if(n.parentElement.closest('a'))return;const f=document.createDocumentFragment();
+n.textContent.replace(/[ \t]*\n[ \t]+/g,m.children.length?'\n':' ').replace(/^- /gm,'• ').split(/(\*\*[^*\n]+\*\*|https?:\/\/[^\s<>()]+[^\s<>().,!?])/).forEach(t=>{
+let e;if(/^\*\*.+\*\*$/.test(t)){e=document.createElement('strong');e.textContent=t.slice(2,-2)}
+else if(/^https?:\/\//.test(t)){e=document.createElement('a');e.href=e.textContent=t;e.target='_blank';e.rel='noopener'}
+else e=document.createTextNode(t);f.append(e)});n.replaceWith(f)});m.dataset.f=m.textContent;};
+const all=()=>box.querySelectorAll('.biet-ai-msg').forEach(fmt);new MutationObserver(all).observe(box,{childList:true,subtree:true,characterData:true});all()})();
+</script>
+</body>
 </html>
