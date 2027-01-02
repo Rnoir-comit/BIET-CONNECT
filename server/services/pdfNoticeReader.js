@@ -4,7 +4,7 @@ const pdfParse = require("pdf-parse");
 // Only official BIET-hosted documents are eligible for automatic reading.
 const OFFICIAL_HOSTS = new Set(["bietjhs.ac.in", "www.bietjhs.ac.in"]);
 const MAX_PDF_BYTES = 8 * 1024 * 1024;
-const MAX_TEXT_CHARS = 24000;
+const MAX_TEXT_CHARS = 8000;
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const pdfCache = new Map();
 
@@ -127,7 +127,7 @@ async function retrieveRelevantPdfDocuments(message) {
         .map(notice => ({ notice, score: scoreNotice(notice, terms) }))
         .filter(item => item.score > 0)
         .sort((a, b) => b.score - a.score)
-        .slice(0, 4);
+        .slice(0, 2);
 
     return Promise.all(candidates.map(item => readPdfNotice(item.notice)));
 }
