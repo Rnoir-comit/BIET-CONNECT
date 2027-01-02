@@ -8058,7 +8058,7 @@ async function noticeForm() {
           messages = $("bietAiMessages");
         let history = [],
           busy = false;
-        const API = "https://biet-connect-backend.onrender.com/api/chat";
+        const API = "/api/chat";
         function toggle(open) {
           panel.classList.toggle("open", open);
           panel.setAttribute("aria-hidden", String(!open));
@@ -8099,8 +8099,8 @@ async function noticeForm() {
           busy = true;
           $("bietAiSend").disabled = true;
           $("bietAiStatus").textContent =
-            "BIET ki official information check kar raha hai…";
-          const pending = addMessage("assistant", "Jawab taiyar ho raha hai…");
+            "Checking BIET information and preparing an answer…";
+          const pending = addMessage("assistant", "Preparing your answer…");
           try {
             const response = await fetch(API, {
               method: "POST",
@@ -8109,9 +8109,9 @@ async function noticeForm() {
             });
             const data = await response.json();
             if (!response.ok)
-              throw new Error(data.error || "Server se jawab nahi mila.");
+              throw new Error(data.error || "The server did not return an answer.");
             pending.textContent =
-              data.answer || "Is sawal ka jawab abhi nahi mil saka.";
+              data.answer || "I could not find an answer to that question.";
             if (Array.isArray(data.sources) && data.sources.length) {
               const wrap = document.createElement("span");
               wrap.className = "sources";
@@ -8130,7 +8130,7 @@ async function noticeForm() {
             history.push({ role: "assistant", content: data.answer || "" });
           } catch (err) {
             pending.textContent =
-              "Abhi AI service connect nahi ho pa rahi. Website administrator ko backend/API setup check karna hoga. (" +
+              "The AI service is currently unavailable. Please try again later. (" +
               err.message +
               ")";
           } finally {
