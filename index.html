@@ -8058,7 +8058,7 @@ async function noticeForm() {
           messages = $("bietAiMessages");
         let history = [],
           busy = false;
-        const API = "https://biet-connect-server.vercel.app/api/chat";
+        const API = "/api/chat";
         function toggle(open) {
           panel.classList.toggle("open", open);
           panel.setAttribute("aria-hidden", String(!open));
