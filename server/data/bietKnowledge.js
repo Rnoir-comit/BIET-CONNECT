@@ -2,6 +2,14 @@
 // Review source pages periodically; avoid treating this snapshot as live policy data.
 module.exports = [
   {
+    id: "biet-connect-project",
+    title: "BIET CONNECT student project",
+    keywords: ["biet connect", "biet-connect", "bietconnect", "project portal", "student portal", "our website", "this website", "what is biet connect"],
+    content: "BIET CONNECT is a student-built college project portal created to bring useful BIET Jhansi information and student-support features into one place. It is a project, not an official BIET institute portal, ERP, or replacement for the official BIET website. The project includes or is being developed around student registration/login and profiles, notices, complaints/helpdesk, an admin area, and a BIET AI assistant. Describe only these project areas; do not claim attendance tracking, results, marksheets, hostel applications, leave applications, exam forms, or other unverified features. For official institute announcements and policies, refer users to https://bietjhs.ac.in/.",
+    source: "https://bietjhs.ac.in/",
+    sourceLabel: "Official BIET website (for institute information; separate from the BIET CONNECT student project)"
+  },
+  {
     id: "institute",
     title: "About BIET Jhansi",
     keywords: ["about", "institute", "college", "biet", "autonomous", "government", "location", "address", "contact", "phone", "email"],
