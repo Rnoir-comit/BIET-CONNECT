@@ -1,10 +1,14 @@
-// Vercel Express entry point.
-// Keep an Express app in this root-level entry file so Vercel can detect and
-// deploy the application as a Node.js function. The existing routes and
-// middleware remain in ./server/server.
+// Vercel Express entry point for the BIET CONNECT website and API.
 const express = require("express");
+const path = require("path");
 const app = express();
 
+// Serve the single-file frontend at the public root URL.
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+// Keep all backend API routes available under /api.
 app.use(require("./server/server"));
 
 module.exports = app;
