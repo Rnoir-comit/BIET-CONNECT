@@ -56,7 +56,7 @@ module.exports = [
     content: "Use BIET's official Placement Record page as the primary navigation source: https://bietjhs.ac.in/pages/placement-record. It lists links for Placement at a Glance, Current Placement Trends, and Last 3 year's Placement Trends. The official BIET Placement at a Glance PDF for 2023-24 reports 247 total placement offers, 17 LPA highest package, and 5.35 LPA average package; it also reports 70 students opted for GATE/startups/higher education. These figures are for 2023-24 only and 247 is offers, not necessarily unique students placed. The same 2023-24 PDF gives department-wise average packages: CSE 5.08, IT 4.92, ECE 5.35, EE 5.59, ME 5.63, CE 5.63, Chemical 5.32, MBA 5.44 LPA; department-wise highest packages: CSE 10, IT 7, ECE 15, EE 17, ME 10, CE 7.25, Chemical 10, MBA 7.02 LPA. Do not use these as 2024-25 or 2025-26 results. If a requested year's figures are not present in retrieved official reports, state that the exact figures could not be verified and link the official Placement Record page. Do not invent a /training-placement URL or estimate missing numbers. BIET's official Training & Placement Officer page lists contact details: https://bietjhs.ac.in/pages/tpo-message.",
     source: "https://bietjhs.ac.in/pages/placement-record",
     sourceLabel: "Official BIET Placement Record"
-  }
+  },
   {
     id: "contact-directory",
     title: "Official contact directory",
