@@ -5591,6 +5591,8 @@ async function noticeForm() {
     render();
     $("sidebar").classList.remove("open");
 }
+      // Expose page navigation to the redesigned top menu and mobile navigation.
+      window.setPage = setPage;
       $("mainNav").addEventListener("click", (e) => {
         const b = e.target.closest("button[data-page]");
         if (b) setPage(b.dataset.page);
