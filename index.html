@@ -4009,7 +4009,7 @@
         );
       }
 
-const API_BASE = "https://biet-connect-backend.onrender.com/api";
+const API_BASE = "/api";
 
 async function loadOfficialNotices() {
     try {
@@ -7066,7 +7066,7 @@ async function noticeForm() {
           ["support", "Contacts & Helpdesk"],
           ["other", "Other Website Content"],
         ];
-       const ADMIN_API_BASE = "https://biet-connect-backend.onrender.com/api";
+       const ADMIN_API_BASE = "/api";
         const ADMIN_SESSION_KEY = "biet_connect_admin_session_v1";
         let active = "notices",
           items = [],
@@ -7364,7 +7364,7 @@ async function noticeForm() {
 (() => {
     const $ = id => document.getElementById(id);
 
-  const API_BASE = "https://biet-connect-backend.onrender.com/api";
+  const API_BASE = "/api";
     const SESSION_KEY = "biet_connect_auth_session_v1";
 
     let mode = "login";
@@ -8058,7 +8058,7 @@ async function noticeForm() {
           messages = $("bietAiMessages");
         let history = [],
           busy = false;
-        const API = "https://biet-connect-backend.onrender.com/api/chat";
+        const API = "/api/chat";
         function toggle(open) {
           panel.classList.toggle("open", open);
           panel.setAttribute("aria-hidden", String(!open));
